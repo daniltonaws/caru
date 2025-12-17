@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARÚ | Bio Joias Exclusivas</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIÁVEIS GLOBAIS (Fácil Manutenção) --- */
+        :root {
+            /* Paleta de Cores: Tons de Terra e Verde */
+            --cor-primaria: #2E4A3B; /* Verde Floresta */
+            --cor-secundaria: #8C5E43; /* Terracota */
+            --cor-fundo: #F9F7F2; /* Off-white orgânico */
+            --cor-fundo-alt: #EBE5D9; /* Bege suave */
+            --cor-texto: #333333;
+            --cor-destaque: #D4A373; /* Dourado Fosco */
+            
+            /* Tipografia */
+            --fonte-titulo: 'Playfair Display', serif;
+            --fonte-corpo: 'Lato', sans-serif;
+            
+            /* Espaçamento e Layout */
+            --container-width: 1200px;
+            --border-radius: 12px;
+            --transicao: all 0.4s ease;
+        }
+
+        /* --- RESET E BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--fonte-corpo);
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: var(--fonte-titulo); color: var(--cor-primaria); }
+        a { text-decoration: none; color: inherit; transition: var(--transicao); }
+        img { max-width: 100%; display: block; border-radius: var(--border-radius); }
+        ul { list-style: none; }
+
+        /* Utilitários */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background-color: var(--cor-secundaria);
+            color: #fff;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--cor-secundaria);
+            border-color: var(--cor-secundaria);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--cor-primaria);
+            color: var(--cor-primaria);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--cor-primaria);
+            color: #fff;
+        }
+
+        /* --- CABEÇALHO --- */
+        .header-principal {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: var(--transicao);
+        }
+
+        .header-principal.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--fonte-titulo);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--cor-primaria);
+        }
+
+        .menu-desktop {
+            display: flex;
+            gap: 30px;
+        }
+
+        .menu-link {
+            font-weight: 500;
+            position: relative;
+        }
+
+        .menu-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--cor-secundaria);
+            transition: var(--transicao);
+        }
+
+        .menu-link:hover::after { width: 100%; }
+
+        /* --- HERO (Banner Principal) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            /* Placeholder de imagem de fundo com overlay */
+            background: linear-gradient(rgba(46, 74, 59, 0.3), rgba(46, 74, 59, 0.3)), url('https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            position: relative;
+        }
+
+        .hero-content {
+            color: #fff;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* --- SEÇÃO SOBRE --- */
+        .sobre {
+            padding: 100px 0;
+            background-color: var(--cor-fundo);
+        }
+
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .sobre-texto h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .sobre-imagem {
+            position: relative;
+        }
+        
+        .sobre-imagem img {
+            box-shadow: 20px 20px 0 var(--cor-secundaria);
+        }
+
+        /* --- COLEÇÃO (PRODUTOS) --- */
+        .colecao {
+            padding: 100px 0;
+            background-color: var(--cor-fundo-alt);
+        }
+
+        .titulo-secao {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .titulo-secao h2 { font-size: 2.5rem; margin-bottom: 10px; }
+        .titulo-secao span { color: var(--cor-secundaria); font-style: italic; }
+
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card-produto {
+            background: #fff;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transicao);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .card-produto:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .img-wrapper {
+            height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .card-produto:hover .img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .info-produto {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .info-produto h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--cor-texto);
+        }
+
+        .info-produto .preco {
+            color: var(--cor-secundaria);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .tag-bio {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--cor-primaria);
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        /* --- DIFERENCIAIS --- */
+        .diferenciais {
+            padding: 80px 0;
+        }
+
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .diferencial-item i {
+            font-size: 2.5rem;
+            color: var(--cor-secundaria);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* --- NEWSLETTER --- */
+        .newsletter {
+            background-color: var(--cor-primaria);
+            color: #fff;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .newsletter h2 { color: #fff; margin-bottom: 20px; }
+        
+        .form-news {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .input-news {
+            flex: 1;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: none;
+            outline: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #222;
+            color: #aaa;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--fonte-titulo);
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* --- ANIMAÇÕES (Scroll Reveal) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .sobre-grid { grid-template-columns: 1fr; }
+            .menu-desktop { display: none; } /* Em produção, adicione menu hamburguer */
+            .sobre-imagem img { box-shadow: 10px 10px 0 var(--cor-secundaria); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-principal" id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">CARÚ.</a>
+            <nav>
+                <ul class="menu-desktop">
+                    <li><a href="#inicio" class="menu-link">Início</a></li>
+                    <li><a href="#colecao" class="menu-link">Coleção</a></li>
+                    <li><a href="#sobre" class="menu-link">Nossa História</a></li>
+                    <li><a href="#contato" class="btn">Comprar Agora</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content reveal">
+                <h1>A Natureza em sua forma mais elegante.</h1>
+                <p>Bio joias artesanais feitas com sementes, fibras e metais sustentáveis. Beleza que preserva o mundo.</p>
+                <a href="#colecao" class="btn">Ver Coleção</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="sobre" id="sobre">
+        <div class="container">
+            <div class="sobre-grid">
+                <div class="sobre-imagem reveal">
+                    <img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?q=80&w=2075&auto=format&fit=crop" alt="Artesã criando joia">
+                </div>
+                <div class="sobre-texto reveal">
+                    <h2>Arte que nasce da Terra</h2>
+                    <p>Nossas peças não são apenas acessórios; são fragmentos da floresta eternizados em design. Trabalhamos com comunidades ribeirinhas na Amazônia para colher sementes de Jarina, Açaí e Capim Dourado de forma sustentável.</p>
+                    <br>
+                    <p>Cada peça conta uma história de preservação e ancestralidade, unindo o design contemporâneo à matéria-prima pura.</p>
+                    <br>
+                    <a href="#" class="btn btn-outline">Conheça o Processo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="colecao" id="colecao">
+        <div class="container">
+            <div class="titulo-secao reveal">
+                <span>Destaques</span>
+                <h2>Nossa Coleção</h2>
+            </div>
+
+            <div class="produtos-grid">
+                <article class="card-produto reveal">
+                    <span class="tag-bio">Capim Dourado</span>
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1887&auto=format&fit=crop" alt="Colar">
+                    </div>
+                    <div class="info-produto">
+                        <h3>Colar Sol do Cerrado</h3>
+                        <p class="preco">R$ 189,90</p>
+                    </div>
+                </article>
+
+                <article class="card-produto reveal" style="transition-delay: 100ms;">
+                    <span class="tag-bio">Semente de Jarina</span>
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?q=80&w=1887&auto=format&fit=crop" alt="Brincos">
+                    </div>
+                    <div class="info-produto">
+                        <h3>Brincos Marfim Vegetal</h3>
+                        <p class="preco">R$ 129,90</p>
+                    </div>
+                </article>
+
+                <article class="card-produto reveal" style="transition-delay: 200ms;">
+                    <span class="tag-bio">Madeira de Reflorestamento</span>
+                    <div class="img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401?q=80&w=1887&auto=format&fit=crop" alt="Pulseira">
+                    </div>
+                    <div class="info-produto">
+                        <h3>Pulseira Raízes Fortes</h3>
+                        <p class="preco">R$ 159,90</p>
+                    </div>
+                </article>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#" class="btn">Ver Loja Completa</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="diferenciais">
+        <div class="container">
+            <div class="diferenciais-grid">
+                <div class="diferencial-item reveal">
+                    <h3>🌿</h3>
+                    <h4>100% Sustentável</h4>
+                    <p>Matéria-prima extraída respeitando o ciclo da natureza.</p>
+                </div>
+                <div class="diferencial-item reveal" style="transition-delay: 100ms;">
+                    <h3>🖐️</h3>
+                    <h4>Feito à Mão</h4>
+                    <p>Peças únicas produzidas por artesãos locais.</p>
+                </div>
+                <div class="diferencial-item reveal" style="transition-delay: 200ms;">
+                    <h3>♻️</h3>
+                    <h4>Eco Packaging</h4>
+                    <p>Embalagens zero plástico e compostáveis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter reveal">
+        <div class="container">
+            <h2>Participe da nossa comunidade</h2>
+            <p style="margin-bottom: 20px;">Receba novidades e descontos exclusivos de lançamento.</p>
+            <form class="form-news">
+                <input type="email" placeholder="Seu melhor e-mail" class="input-news" required>
+                <button type="submit" class="btn" style="background-color: var(--cor-destaque); color: var(--cor-texto);">Inscrever</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <a href="#" class="footer-logo">CARÚ.</a>
+            <p>Bio Joias com alma e propósito.</p>
+            <br>
+            <p style="font-size: 0.8rem;">&copy; 2016 CARÚ. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. ANIMAÇÃO DE SCROLL (Intersection Observer)
+        // Isso faz os elementos aparecerem suavemente quando você rola a página
+        const observerOptions = {
+            threshold: 0.1 // Ativa quando 10% do elemento estiver visível
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 2. HEADER DINÂMICO
+        // Muda a cor do header quando a página é rolada
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
